@@ -23,7 +23,7 @@
     "string-math": "^1.2.2"
   },
   "devDependencies": {
-    "@types/node": "^25.0.3",
+    "@types/node": "^25.5.0",
     "@types/pg": "^8.16.0",
     "@types/string-math": "^1.0.3",
     "typescript": "^5.9.3"
