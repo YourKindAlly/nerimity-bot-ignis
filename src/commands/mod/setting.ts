@@ -1,8 +1,8 @@
-import {ParentCommand} from '../../classes/command.js';
+import { ParentCommand } from "../../classes/command.js";
 
 export default new ParentCommand(
-    import.meta.filename,
-    ['s'],
-    'Set or view server settings.',
-    import.meta.dirname
+  import.meta.filename,
+  ["s"],
+  "Set or view server settings.",
+  import.meta.dirname,
 );
