@@ -132,3 +132,9 @@ dist
 
 # Javascript build
 build/
+
+# Postgres
+backups/
+postgres_data/
+postgres_backup/
+*.sql

@@ -32,48 +32,48 @@ export async function sendDBQuery(sqlQuery: (string | number)[]) {
 export const serverQueries = {
   getRecord: (serverId: string) => {
     return [
-      "SELECT * FROM ignisdata.servers WHERE server_id = $1::text",
+      "SELECT * FROM servers WHERE server_id = $1::text",
       serverId,
     ];
   },
   createRecord: (serverId: string, serverName: string) => {
     return [
-      "INSERT INTO ignisdata.servers (server_id, server_name) VALUES ($1::text, $2::text)",
+      "INSERT INTO servers (server_id, server_name) VALUES ($1::text, $2::text)",
       serverId,
       serverName,
     ];
   },
   updateMaxProfiles: (serverId: string, maxProfiles: number) => {
     return [
-      "UPDATE ignisdata.servers SET max_profiles = $1 WHERE server_id = $2::text",
+      "UPDATE servers SET max_profiles = $1 WHERE server_id = $2::text",
       maxProfiles,
       serverId,
     ];
   },
   updateLevelType: (serverId: string, levelType: number) => {
     return [
-      "UPDATE ignisdata.servers SET exp_profile = $1 WHERE server_id = $2::text",
+      "UPDATE servers SET level_type = $1 WHERE server_id = $2::text",
       levelType,
       serverId,
     ];
   },
   updatePrefix: (serverId: string, prefix: string) => {
     return [
-      "UPDATE ignisdata.servers SET prefix = $1::text WHERE server_id = $2::text",
+      "UPDATE servers SET prefix = $1::text WHERE server_id = $2::text",
       prefix,
       serverId,
     ];
   },
   updateBotChannel: (serverId: string, channelId: string) => {
     return [
-      "UPDATE ignisdata.servers SET bot_channel = $1::text WHERE server_id = $2::text",
+      "UPDATE servers SET bot_channel = $1::text WHERE server_id = $2::text",
       channelId,
       serverId,
     ];
   },
   updateErrorLevel: (serverId: string, errorLevel: number) => {
     return [
-      "UPDATE ignisdata.servers SET error_level = $1 WHERE server_id = $2::text",
+      "UPDATE servers SET error_level = $1 WHERE server_id = $2::text",
       errorLevel,
       serverId,
     ];
@@ -83,20 +83,20 @@ export const serverQueries = {
 export const permissionQueries = {
   getRecords: (serverId: string) => {
     return [
-      "SELECT * FROM ignisdata.permissions WHERE server_id = $1::text",
+      "SELECT * FROM permissions WHERE server_id = $1::text",
       serverId,
     ];
   },
   getRecord: (serverId: string, roleId: string) => {
     return [
-      "SELECT * FROM ignisdata.permissions WHERE server_id = $1::text AND role_id = $2::text",
+      "SELECT * FROM permissions WHERE server_id = $1::text AND role_id = $2::text",
       serverId,
       roleId,
     ];
   },
   createRecord: (serverId: string, roleId: string, roleName: string) => {
     return [
-      "INSERT INTO ignisdata.permissions (server_id, role_id, role_name) VALUES ($1::text, $2::text, $3::text)",
+      "INSERT INTO permissions (server_id, role_id, role_name) VALUES ($1::text, $2::text, $3::text)",
       serverId,
       roleId,
       roleName,
@@ -104,7 +104,7 @@ export const permissionQueries = {
   },
   deleteRecord: (serverId: string, roleId: string) => {
     return [
-      "DELETE FROM ignisdata.permissions WHERE server_id = $1::text AND role_id = $2::text",
+      "DELETE FROM permissions WHERE server_id = $1::text AND role_id = $2::text",
       serverId,
       roleId,
     ];
@@ -114,14 +114,14 @@ export const permissionQueries = {
 export const profileQueries = {
   getRecords: (serverId: string, userId: string) => {
     return [
-      "SELECT * FROM ignisdata.profiles WHERE server_id = $1::text AND user_id = $2::text",
+      "SELECT * FROM profiles WHERE server_id = $1::text AND user_id = $2::text",
       serverId,
       userId,
     ];
   },
   getRecord: (serverId: string, userId: string, profileName: string) => {
     return [
-      "SELECT * FROM ignisdata.profiles WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
+      "SELECT * FROM profiles WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
       serverId,
       userId,
       profileName,
@@ -129,14 +129,14 @@ export const profileQueries = {
   },
   getActiveProfileRecord: (serverId: string, userId: string) => {
     return [
-      "SELECT * FROM ignisdata.profiles WHERE server_id = $1::text AND user_id = $2::text AND active = TRUE",
+      "SELECT * FROM profiles WHERE server_id = $1::text AND user_id = $2::text AND active = TRUE",
       serverId,
       userId,
     ];
   },
   createRecord: (serverId: string, userId: string, profileName: string) => {
     return [
-      "INSERT INTO ignisdata.profiles (server_id, user_id, profile_name) VALUES ($1::text, $2::text, $3::text)",
+      "INSERT INTO profiles (server_id, user_id, profile_name) VALUES ($1::text, $2::text, $3::text)",
       serverId,
       userId,
       profileName,
@@ -149,7 +149,7 @@ export const profileQueries = {
     url: string,
   ) => {
     return [
-      "UPDATE ignisdata.profiles SET url = $1::text WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
+      "UPDATE profiles SET sheet_url = $1::text WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
       url,
       serverId,
       userId,
@@ -163,7 +163,7 @@ export const profileQueries = {
     previousProfileName: string,
   ) => {
     return [
-      "UPDATE ignisdata.profiles SET profile_name = $1::text WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
+      "UPDATE profiles SET profile_name = $1::text WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
       newProfileName,
       serverId,
       userId,
@@ -172,7 +172,7 @@ export const profileQueries = {
   },
   updateActivation: (serverId: string, userId: string, profileName: string) => {
     return [
-      "UPDATE ignisdata.profiles SET active = FALSE WHERE server_id = $1::text AND user_id = $2::text; UPDATE ignisdata.profiles SET active = TRUE WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
+      "UPDATE profiles SET active = FALSE WHERE server_id = $1::text AND user_id = $2::text; UPDATE profiles SET active = TRUE WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
       serverId,
       userId,
       profileName,
@@ -180,7 +180,7 @@ export const profileQueries = {
   },
   updateXP: (serverId: string, userId: string, earnedXP: number) => {
     return [
-      "UPDATE ignisdata.profiles SET total_exp = (total_exp + $1) WHERE server_id = $2::text AND user_id = $3::text AND active = TRUE",
+      "UPDATE profiles SET total_exp = (total_exp + $1) WHERE server_id = $2::text AND user_id = $3::text AND active = TRUE",
       earnedXP,
       serverId,
       userId,
@@ -193,7 +193,7 @@ export const profileQueries = {
     levelType: number,
   ) => {
     return [
-      "UPDATE ignisdata.profiles SET exp_profile = $1 WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
+      "UPDATE profiles SET level_type = $1 WHERE server_id = $2::text AND user_id = $3::text AND profile_name = $4::text",
       levelType,
       serverId,
       userId,
@@ -202,7 +202,7 @@ export const profileQueries = {
   },
   deleteRecord: (serverId: string, userId: string, profileName: string) => {
     return [
-      "DELETE FROM ignisdata.profiles WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
+      "DELETE FROM profiles WHERE server_id = $1::text AND user_id = $2::text AND profile_name = $3::text",
       serverId,
       userId,
       profileName,
@@ -213,27 +213,27 @@ export const profileQueries = {
 export const channelQueries = {
   getRecords: (serverId: string) => {
     return [
-      "SELECT * FROM ignisdata.channels WHERE server_id = $1::text",
+      "SELECT * FROM channels WHERE server_id = $1::text",
       serverId,
     ];
   },
   getRecord: (serverId: string, channelId: string) => {
     return [
-      "SELECT * FROM ignisdata.channels WHERE server_id = $1::text AND channel_id = $2::text",
+      "SELECT * FROM channels WHERE server_id = $1::text AND channel_id = $2::text",
       serverId,
       channelId,
     ];
   },
   createRecord: (serverId: string, channelId: string) => {
     return [
-      "INSERT INTO ignisdata.channels (server_id, channel_id) VALUES ($1::text, $2::text)",
+      "INSERT INTO channels (server_id, channel_id) VALUES ($1::text, $2::text)",
       serverId,
       channelId,
     ];
   },
   deleteRecord: (serverId: string, channelId: string) => {
     return [
-      "DELETE FROM ignisdata.channels WHERE server_id = $1::text AND channel_id = $2::text",
+      "DELETE FROM channels WHERE server_id = $1::text AND channel_id = $2::text",
       serverId,
       channelId,
     ];
