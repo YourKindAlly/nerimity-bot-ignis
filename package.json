@@ -6,8 +6,8 @@
     "type": "git",
     "url": "git@github.com:YourKindAlly/nerimity-bot-ignis.git"
   },
-  "license": "ISC",
-  "author": "Kindally",
+  "license": "MIT",
+  "author": "Jasmine Regnér",
   "type": "module",
   "main": "build/index.js",
   "scripts": {
