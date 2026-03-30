@@ -15,9 +15,17 @@ import {
 import { getCommandFileNames } from "../utils/filesearch.js";
 import { DefaultEmbed, Description } from "./embed.js";
 
+/**
+ * Base class for commands. This class is not meant to be used as is, but to be implemented by other classes.
+ */
 class BaseCommand {
+  /** Is used to call the command. */
   readonly name: string;
+
+  /** Alternative names for calling commands. Usually are abbreviations of the name. */
   readonly alias: string[];
+
+  /** A brief descriptor of what the command does when running the help command. */
   readonly description: string;
   execute: (message: Message, args: string[]) => Promise<void>;
 
@@ -37,6 +45,12 @@ class BaseCommand {
     this.execute = callback;
   }
 
+  /**
+   * Creates the embed and posts it in a message.
+   * 
+   * @param title - The title is at the top of the embed.
+   * @param texts - The contents of the embed. Each text is displayed seperately.
+   */
   async sendEmbed(
     this: BaseCommand,
     message: Message,
@@ -49,6 +63,9 @@ class BaseCommand {
   }
 }
 
+/**
+ * The default command class. It is used as a final command and no other commands will be called after it. Implements the BaseCommand class.
+ */
 export class Command implements BaseCommand {
   readonly name: string;
   readonly alias: string[];
